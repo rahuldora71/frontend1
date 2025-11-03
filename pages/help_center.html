@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Center - AgriAIVision</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <meta name="description" content="Comprehensive help center with FAQ, tutorials, expert consultation, and troubleshooting guides for AgriAIVision agricultural diagnostic platform.">
+    <meta name="theme-color" content="#2E7D32">
+  
+  <script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fagriaivisi8506back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body class="bg-background min-h-screen">
+    <!-- Navigation Header -->
+    <header class="bg-surface shadow-light sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <svg class="h-10 w-10 text-primary" viewBox="0 0 40 40" fill="currentColor">
+                            <path d="M20 2C18.9 2 18 2.9 18 4V6H16C14.9 6 14 6.9 14 8V10C14 11.1 14.9 12 16 12H18V14C18 15.1 18.9 16 20 16S22 15.1 22 14V12H24C25.1 12 26 11.1 26 10V8C26 6.9 25.1 6 24 6H22V4C22 2.9 21.1 2 20 2Z"/>
+                            <path d="M8 18C6.9 18 6 18.9 6 20V22C6 23.1 6.9 24 8 24H10V26C10 27.1 10.9 28 12 28S14 27.1 14 26V24H16C17.1 24 18 23.1 18 22V20C18 18.9 17.1 18 16 18H8Z"/>
+                            <path d="M32 18C30.9 18 30 18.9 30 20V22C30 23.1 30.9 24 32 24H34V26C34 27.1 34.9 28 36 28S38 27.1 38 26V24H40C41.1 24 42 23.1 42 22V20C42 18.9 41.1 18 40 18H32Z"/>
+                            <circle cx="20" cy="30" r="8" fill="currentColor" opacity="0.7"/>
+                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <h1 class="text-xl font-bold text-primary">AgriAIVision</h1>
+                        <p class="text-xs text-text-muted">AI Crop Diagnostics</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="homepage.html" class="text-text-secondary hover:text-primary px-3 py-2 rounded-md text-sm transition-colors">Home</a>
+                        <a href="upload_center.html" class="text-text-secondary hover:text-primary px-3 py-2 rounded-md text-sm transition-colors">Upload</a>
+                        <a href="history_archive.html" class="text-text-secondary hover:text-primary px-3 py-2 rounded-md text-sm transition-colors">History</a>
+                        <a href="results_dashboard.html" class="text-text-secondary hover:text-primary px-3 py-2 rounded-md text-sm transition-colors">Results</a>
+                        <a href="help_center.html" class="text-primary font-semibold px-3 py-2 rounded-md text-sm">Help</a>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button type="button" class="text-text-secondary hover:text-primary p-2" id="mobile-menu-button">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Menu -->
+            <div class="md:hidden hidden" id="mobile-menu">
+                <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-surface-50 rounded-lg mt-2">
+                    <a href="homepage.html" class="text-text-secondary hover:text-primary block px-3 py-2 rounded-md text-base transition-colors">Home</a>
+                    <a href="upload_center.html" class="text-text-secondary hover:text-primary block px-3 py-2 rounded-md text-base transition-colors">Upload</a>
+                    <a href="history_archive.html" class="text-text-secondary hover:text-primary block px-3 py-2 rounded-md text-base transition-colors">History</a>
+                    <a href="results_dashboard.html" class="text-text-secondary hover:text-primary block px-3 py-2 rounded-md text-base transition-colors">Results</a>
+                    <a href="help_center.html" class="text-primary font-semibold block px-3 py-2 rounded-md text-base">Help</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-primary-50 to-secondary-100 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl lg:text-5xl font-bold text-text-primary mb-6">
+                    Help Center
+                </h1>
+                <p class="text-xl text-text-secondary mb-8 max-w-3xl mx-auto">
+                    Find answers, learn best practices, and get expert guidance for your crop health management journey
+                </p>
+                
+                <!-- Search Bar -->
+                <div class="max-w-2xl mx-auto mb-8">
+                    <div class="relative">
+                        <input type="text" 
+                               placeholder="Search for help topics, diseases, or treatments..." 
+                               class="input-field pl-12 pr-4 py-4 text-lg"
+                               id="help-search">
+                        <svg class="absolute left-4 top-1/2 transform -translate-y-1/2 w-6 h-6 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Quick Access Buttons -->
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button class="btn-primary" onclick="scrollToSection('faq')">
+                        <svg class="inline-block w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        FAQ
+                    </button>
+                    <button class="btn-secondary" onclick="scrollToSection('tutorials')">
+                        <svg class="inline-block w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h1.01M15 10h1.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Tutorials
+                    </button>
+                    <button class="bg-accent text-white font-semibold py-3 px-6 rounded-lg hover:bg-accent-600 transition-colors" onclick="scrollToSection('contact')">
+                        <svg class="inline-block w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                        </svg>
+                        Contact Expert
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Help Categories -->
+    <section class="py-16 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-text-primary mb-4">Popular Help Topics</h2>
+                <p class="text-lg text-text-secondary">Quick access to the most requested information</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Getting Started -->
+                <div class="card hover:shadow-diagnostic transition-all duration-300 text-center cursor-pointer" onclick="scrollToSection('getting-started')">
+                    <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-text-primary mb-2">Getting Started</h3>
+                    <p class="text-text-secondary text-sm">Learn the basics of crop diagnosis</p>
+                </div>
+
+                <!-- Disease Encyclopedia -->
+                <div class="card hover:shadow-diagnostic transition-all duration-300 text-center cursor-pointer" onclick="scrollToSection('disease-encyclopedia')">
+                    <div class="w-16 h-16 bg-secondary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-text-primary mb-2">Disease Guide</h3>
+                    <p class="text-text-secondary text-sm">Comprehensive disease database</p>
+                </div>
+
+                <!-- Treatment Library -->
+                <div class="card hover:shadow-diagnostic transition-all duration-300 text-center cursor-pointer" onclick="scrollToSection('treatment-library')">
+                    <div class="w-16 h-16 bg-accent-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-text-primary mb-2">Treatments</h3>
+                    <p class="text-text-secondary text-sm">Effective treatment solutions</p>
+                </div>
+
+                <!-- Troubleshooting -->
+                <div class="card hover:shadow-diagnostic transition-all duration-300 text-center cursor-pointer" onclick="scrollToSection('troubleshooting')">
+                    <div class="w-16 h-16 bg-warning-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-text-primary mb-2">Troubleshooting</h3>
+                    <p class="text-text-secondary text-sm">Fix common issues quickly</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-16 bg-primary-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-text-primary mb-4">Frequently Asked Questions</h2>
+                <p class="text-lg text-text-secondary">Find quick answers to common questions</p>
+            </div>
+
+            <div class="space-y-6">
+                <!-- FAQ Item 1 -->
+                <div class="card">
+                    <button class="w-full text-left flex justify-between items-center" onclick="toggleFAQ('faq1')">
+                        <h3 class="text-lg font-semibold text-text-primary">How accurate is the AI crop diagnosis?</h3>
+                        <svg class="w-6 h-6 text-text-muted transform transition-transform duration-200" id="faq1-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="hidden mt-4 text-text-secondary" id="faq1-content">
+                        <p>Our AI diagnostic system maintains a 98.7% accuracy rate, validated through partnerships with agricultural universities and extensive field testing. The system has been trained on over 2 million crop images and continues to improve with each diagnosis.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="card">
+                    <button class="w-full text-left flex justify-between items-center" onclick="toggleFAQ('faq2')">
+                        <h3 class="text-lg font-semibold text-text-primary">What types of crops can be diagnosed?</h3>
+                        <svg class="w-6 h-6 text-text-muted transform transition-transform duration-200" id="faq2-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="hidden mt-4 text-text-secondary" id="faq2-content">
+                        <p>AgriAIVision supports diagnosis for major crops including corn, wheat, soybeans, potatoes, tomatoes, rice, cotton, and over 50 other crop varieties. We're continuously expanding our database to include more specialty crops and regional varieties.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="card">
+                    <button class="w-full text-left flex justify-between items-center" onclick="toggleFAQ('faq3')">
+                        <h3 class="text-lg font-semibold text-text-primary">How do I take the best photos for diagnosis?</h3>
+                        <svg class="w-6 h-6 text-text-muted transform transition-transform duration-200" id="faq3-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="hidden mt-4 text-text-secondary" id="faq3-content">
+                        <p>For optimal results: 1) Take photos in natural daylight, 2) Focus on affected plant parts, 3) Include healthy tissue for comparison, 4) Avoid shadows and glare, 5) Take multiple angles if possible. Our guided photo capture provides real-time tips during upload.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="card">
+                    <button class="w-full text-left flex justify-between items-center" onclick="toggleFAQ('faq4')">
+                        <h3 class="text-lg font-semibold text-text-primary">Is my farm data kept private and secure?</h3>
+                        <svg class="w-6 h-6 text-text-muted transform transition-transform duration-200" id="faq4-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="hidden mt-4 text-text-secondary" id="faq4-content">
+                        <p>Absolutely. We use enterprise-grade encryption and never share location data or farm-specific information. Images are processed securely and can be deleted from our servers at any time. We comply with all agricultural data privacy regulations.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 5 -->
+                <div class="card">
+                    <button class="w-full text-left flex justify-between items-center" onclick="toggleFAQ('faq5')">
+                        <h3 class="text-lg font-semibold text-text-primary">Can I use the platform offline?</h3>
+                        <svg class="w-6 h-6 text-text-muted transform transition-transform duration-200" id="faq5-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="hidden mt-4 text-text-secondary" id="faq5-content">
+                        <p>Yes! You can capture and store images offline. When you regain internet connectivity, the images will automatically sync and be processed. Your diagnosis history is also available offline for reference.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Tutorials Section -->
+    <section id="tutorials" class="py-16 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-text-primary mb-4">Video Tutorials</h2>
+                <p class="text-lg text-text-secondary">Learn through step-by-step visual guides</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Tutorial 1 -->
+                <div class="card hover:shadow-diagnostic transition-all duration-300">
+                    <div class="relative mb-4">
+                        <img src="https://images.unsplash.com/photo-1665013188525-9594de8cb0c6" 
+                             alt="Farmer using smartphone to photograph crop leaves for AI diagnosis in agricultural field" 
+                             class="w-full h-48 object-cover rounded-lg"
+                             onerror="this.src='https://images.pexels.com/photos/2132227/pexels-photo-2132227.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 rounded-lg flex items-center justify-center">
+                            <svg class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-semibold text-text-primary mb-2">Getting Started Guide</h3>
+                    <p class="text-text-secondary mb-4">Learn how to create your account, upload your first image, and interpret results.</p>
+                    <div class="flex items-center text-sm text-text-muted">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        5:32 minutes
+                    </div>
+                </div>
+
+                <!-- Tutorial 2 -->
+                <div class="card hover:shadow-diagnostic transition-all duration-300">
+                    <div class="relative mb-4">
+                        <img src="https://images.unsplash.com/photo-1598578046793-7a6a1045d466" 
+                             alt="Close-up demonstration of proper photography techniques for crop disease detection using mobile device" 
+                             class="w-full h-48 object-cover rounded-lg"
+                             onerror="this.src='https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3'; this.onerror=null;">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 rounded-lg flex items-center justify-center">
+                            <svg class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-semibold text-text-primary mb-2">Perfect Photo Techniques</h3>
+                    <p class="text-text-secondary mb-4">Master the art of capturing diagnostic-quality crop images for accurate AI analysis.</p>
+                    <div class="flex items-center text-sm text-text-muted">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        8:15 minutes
+                    </div>
+                </div>
+
+                <!-- Tutorial 3 -->
+                <div class="card hover:shadow-diagnostic transition-all duration-300">
+                    <div class="relative mb-4">
+                        <img src="https://images.unsplash.com/photo-1666886573531-48d2e3c2b684" 
+                             alt="Agricultural expert explaining treatment recommendations and disease management strategies on tablet device" 
+                             class="w-full h-48 object-cover rounded-lg"
+                             onerror="this.src='https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3'; this.onerror=null;">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 rounded-lg flex items-center justify-center">
+                            <svg class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-semibold text-text-primary mb-2">Understanding Results</h3>
+                    <p class="text-text-secondary mb-4">Decode AI diagnostic reports and implement effective treatment strategies.</p>
+                    <div class="flex items-center text-sm text-text-muted">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        12:45 minutes
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Disease Encyclopedia -->
+    <section id="disease-encyclopedia" class="py-16 bg-primary-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-text-primary mb-4">Disease Encyclopedia</h2>
+                <p class="text-lg text-text-secondary">Comprehensive database of crop diseases and conditions</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Disease 1 -->
+                <div class="card hover:shadow-diagnostic transition-all duration-300">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-16 h-16 bg-error-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-8 h-8 text-error" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-lg font-semibold text-text-primary mb-2">Late Blight</h3>
+                            <p class="text-text-secondary text-sm mb-3">Affects potatoes and tomatoes. Caused by Phytophthora infestans, thrives in cool, wet conditions.</p>
+                            <div class="flex items-center text-xs text-text-muted">
+                                <span class="bg-error-100 text-error px-2 py-1 rounded">High Risk</span>
+                                <span class="ml-2">Nov-Dec Peak</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Disease 2 -->
+                <div class="card hover:shadow-diagnostic transition-all duration-300">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-16 h-16 bg-warning-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-8 h-8 text-warning" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-lg font-semibold text-text-primary mb-2">Corn Rust</h3>
+                            <p class="text-text-secondary text-sm mb-3">Common corn disease causing orange pustules on leaves. Spreads rapidly in humid conditions.</p>
+                            <div class="flex items-center text-xs text-text-muted">
+                                <span class="bg-warning-100 text-warning px-2 py-1 rounded">Medium Risk</span>
+                                <span class="ml-2">Summer Peak</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Disease 3 -->
+                <div class="card hover:shadow-diagnostic transition-all duration-300">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-16 h-16 bg-success-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-8 h-8 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-lg font-semibold text-text-primary mb-2">Powdery Mildew</h3>
+                            <p class="text-text-secondary text-sm mb-3">White powdery coating on leaves. Affects many crops, manageable with proper treatment.</p>
+                            <div class="flex items-center text-xs text-text-muted">
+                                <span class="bg-success-100 text-success px-2 py-1 rounded">Low Risk</span>
+                                <span class="ml-2">Spring-Fall</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-8">
+                <button class="btn-primary">
+                    <svg class="inline-block w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                    Browse Full Encyclopedia
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Treatment Library -->
+    <section id="treatment-library" class="py-16 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-text-primary mb-4">Treatment Library</h2>
+                <p class="text-lg text-text-secondary">Evidence-based treatment protocols and prevention strategies</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Treatment Category 1 -->
+                <div class="card">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-lg font-semibold text-text-primary mb-3">Fungal Treatments</h3>
+                            <ul class="space-y-2 text-text-secondary">
+                                <li class="flex items-center">
+                                    <svg class="w-4 h-4 text-success mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    Copper-based fungicides
+                                </li>
+                                <li class="flex items-center">
+                                    <svg class="w-4 h-4 text-success mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    Biological control agents
+                                </li>
+                                <li class="flex items-center">
+                                    <svg class="w-4 h-4 text-success mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    Systemic fungicides
+                                </li>
+                                <li class="flex items-center">
+                                    <svg class="w-4 h-4 text-success mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    Cultural practices
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Treatment Category 2 -->
+                <div class="card">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-secondary-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-lg font-semibold text-text-primary mb-3">Bacterial Treatments</h3>
+                            <ul class="space-y-2 text-text-secondary">
+                                <li class="flex items-center">
+                                    <svg class="w-4 h-4 text-success mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    Copper compounds
+                                </li>
+                                <li class="flex items-center">
+                                    <svg class="w-4 h-4 text-success mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    Streptomycin applications
+                                </li>
+                                <li class="flex items-center">
+                                    <svg class="w-4 h-4 text-success mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    Sanitation protocols
+                                </li>
+                                <li class="flex items-center">
+                                    <svg class="w-4 h-4 text-success mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    Resistant varieties
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Treatment Category 3 -->
+                <div class="card">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-accent-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-lg font-semibold text-text-primary mb-3">Viral Treatments</h3>
+                            <ul class="space-y-2 text-text-secondary">
+                                <li class="flex items-center">
+                                    <svg class="w-4 h-4 text-success mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    Vector control
+                                </li>
+                                <li class="flex items-center">
+                                    <svg class="w-4 h-4 text-success mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    Infected plant removal
+                                </li>
+                                <li class="flex items-center">
+                                    <svg class="w-4 h-4 text-success mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    Resistant cultivars
+                                </li>
+                                <li class="flex items-center">
+                                    <svg class="w-4 h-4 text-success mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    Quarantine measures
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Treatment Category 4 -->
+                <div class="card">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-success-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-lg font-semibold text-text-primary mb-3">Prevention Strategies</h3>
+                            <ul class="space-y-2 text-text-secondary">
+                                <li class="flex items-center">
+                                    <svg class="w-4 h-4 text-success mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    Crop rotation
+                                </li>
+                                <li class="flex items-center">
+                                    <svg class="w-4 h-4 text-success mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    Soil health management
+                                </li>
+                                <li class="flex items-center">
+                                    <svg class="w-4 h-4 text-success mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    Proper spacing
+                                </li>
+                                <li class="flex items-center">
+                                    <svg class="w-4 h-4 text-success mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                    Regular monitoring
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Platform -->
+    <section class="py-16 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-text-primary mb-4">Community Platform</h2>
+                <p class="text-lg text-text-secondary">Connect with fellow farmers and agricultural experts</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Recent Forum Posts -->
+                <div class="card">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-semibold text-text-primary">Recent Forum Posts</h3>
+                        <button class="text-primary hover:text-primary-700 text-sm font-medium">View All</button>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <!-- Forum Post 1 -->
+                        <div class="border-b border-border-light pb-4">
+                            <div class="flex items-start space-x-3">
+                                <img src="https://images.unsplash.com/photo-1661532116508-a01ee7bda396" 
+                                     alt="Profile photo of Sarah Chen, corn farmer from Nebraska" 
+                                     class="w-10 h-10 rounded-full object-cover"
+                                     onerror="this.src='https://images.unsplash.com/photo-1663507897721-c6c216a8fb28'; this.onerror=null;">
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-text-primary text-sm">Late season corn rust management</h4>
+                                    <p class="text-text-secondary text-sm mt-1">Has anyone dealt with corn rust this late in the season? Looking for treatment options...</p>
+                                    <div class="flex items-center mt-2 text-xs text-text-muted">
+                                        <span>Sarah Chen</span>
+                                        <span class="mx-2">•</span>
+                                        <span>2 hours ago</span>
+                                        <span class="mx-2">•</span>
+                                        <span>12 replies</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Forum Post 2 -->
+                        <div class="border-b border-border-light pb-4">
+                            <div class="flex items-start space-x-3">
+                                <img src="https://images.unsplash.com/photo-1709752912333-d5f3d7ca6b3d" 
+                                     alt="Profile photo of Mike Rodriguez, wheat farmer from Kansas" 
+                                     class="w-10 h-10 rounded-full object-cover"
+                                     onerror="this.src='https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3'; this.onerror=null;">
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-text-primary text-sm">Success with biological fungicides</h4>
+                                    <p class="text-text-secondary text-sm mt-1">Sharing my experience with biological control agents for powdery mildew...</p>
+                                    <div class="flex items-center mt-2 text-xs text-text-muted">
+                                        <span>Mike Rodriguez</span>
+                                        <span class="mx-2">•</span>
+                                        <span>5 hours ago</span>
+                                        <span class="mx-2">•</span>
+                                        <span>8 replies</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Forum Post 3 -->
+                        <div>
+                            <div class="flex items-start space-x-3">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=2787&auto=format&fit=crop&ixlib=rb-4.0.3" 
+                                     alt="Profile photo of Dr. Emily Watson, agricultural extension specialist" 
+                                     class="w-10 h-10 rounded-full object-cover"
+                                     onerror="this.src='https://images.pexels.com/photos/1300402/pexels-photo-1300402.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;">
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-text-primary text-sm">Winter preparation checklist</h4>
+                                    <p class="text-text-secondary text-sm mt-1">Essential steps for preparing your fields and equipment for winter storage...</p>
+                                    <div class="flex items-center mt-2 text-xs text-text-muted">
+                                        <span>Dr. Emily Watson</span>
+                                        <span class="mx-2">•</span>
+                                        <span>1 day ago</span>
+                                        <span class="mx-2">•</span>
+                                        <span>24 replies</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expert Q&A -->
+                <div class="card">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-semibold text-text-primary">Expert Q&A</h3>
+                        <button class="text-primary hover:text-primary-700 text-sm font-medium">Ask Question</button>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <!-- Q&A 1 -->
+                        <div class="border-b border-border-light pb-4">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-10 h-10 bg-accent-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-5 h-5 text-accent" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-text-primary text-sm">Organic treatment for tomato blight?</h4>
+                                    <p class="text-text-secondary text-sm mt-1">Looking for organic-approved treatments for early blight in tomatoes. Any recommendations?</p>
+                                    <div class="mt-2 p-3 bg-success-50 rounded-lg">
+                                        <p class="text-text-secondary text-sm"><strong>Expert Answer:</strong> Copper-based organic fungicides are effective. Apply preventively and ensure good air circulation...</p>
+                                    </div>
+                                    <div class="flex items-center mt-2 text-xs text-text-muted">
+                                        <span>Answered by Dr. James Miller</span>
+                                        <span class="mx-2">•</span>
+                                        <span>3 hours ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Q&A 2 -->
+                        <div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-10 h-10 bg-accent-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-5 h-5 text-accent" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-text-primary text-sm">Soil pH for optimal corn growth?</h4>
+                                    <p class="text-text-secondary text-sm mt-1">What's the ideal soil pH range for corn, and how do I adjust it if needed?</p>
+                                    <div class="mt-2 text-xs text-text-muted">
+                                        <span>Pending expert response</span>
+                                        <span class="mx-2">•</span>
+                                        <span>6 hours ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Expert Section -->
+    <section id="contact" class="py-16 bg-primary-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-text-primary mb-4">Contact Our Experts</h2>
+                <p class="text-lg text-text-secondary">Get personalized guidance from certified agricultural professionals</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Contact Form -->
+                <div class="card">
+                    <h3 class="text-xl font-semibold text-text-primary mb-6">Schedule Consultation</h3>
+                    <form class="space-y-4">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-text-primary mb-2">Full Name</label>
+                            <input type="text" id="name" name="name" class="input-field" placeholder="Enter your full name">
+                        </div>
+                        
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-text-primary mb-2">Email Address</label>
+                            <input type="email" id="email" name="email" class="input-field" placeholder="Enter your email">
+                        </div>
+                        
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-text-primary mb-2">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" class="input-field" placeholder="Enter your phone number">
+                        </div>
+                        
+                        <div>
+                            <label for="crop-type" class="block text-sm font-medium text-text-primary mb-2">Primary Crop Type</label>
+                            <select id="crop-type" name="crop-type" class="input-field">
+                                <option value="">Select crop type</option>
+                                <option value="corn">Corn</option>
+                                <option value="wheat">Wheat</option>
+                                <option value="soybeans">Soybeans</option>
+                                <option value="potatoes">Potatoes</option>
+                                <option value="tomatoes">Tomatoes</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="consultation-type" class="block text-sm font-medium text-text-primary mb-2">Consultation Type</label>
+                            <select id="consultation-type" name="consultation-type" class="input-field">
+                                <option value="">Select consultation type</option>
+                                <option value="disease-diagnosis">Disease Diagnosis</option>
+                                <option value="treatment-planning">Treatment Planning</option>
+                                <option value="prevention-strategy">Prevention Strategy</option>
+                                <option value="general-consultation">General Consultation</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-text-primary mb-2">Describe Your Issue</label>
+                            <textarea id="message" name="message" rows="4" class="input-field" placeholder="Provide details about your crop health concerns..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary w-full">
+                            <svg class="inline-block w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a4 4 0 118 0v4m-4 8a4 4 0 11-8 0v-1a1 1 0 011-1h6a1 1 0 011 1v1zM3 14a6 6 0 0018 0v-1a1 1 0 00-1-1H4a1 1 0 00-1 1v1z" />
+                            </svg>
+                            Schedule Consultation
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="space-y-6">
+                    <!-- Live Chat -->
+                    <div class="card">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-success-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-lg font-semibold text-text-primary mb-2">Live Chat Support</h3>
+                                <p class="text-text-secondary mb-4">Get instant answers from our support team during business hours.</p>
+                                <div class="flex items-center text-sm text-text-muted mb-3">
+                                    <div class="w-3 h-3 bg-success rounded-full mr-2"></div>
+                                    <span>Online now - Average response: 2 minutes</span>
+                                </div>
+                                <button class="btn-secondary">Start Live Chat</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Phone Support -->
+                    <div class="card">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-lg font-semibold text-text-primary mb-2">Phone Support</h3>
+                                <p class="text-text-secondary mb-4">Speak directly with our agricultural experts for complex issues.</p>
+                                <div class="text-sm text-text-muted mb-3">
+                                    <p><strong>Toll-free:</strong> 1-800-AGRI-AI (1-800-247-4241)</p>
+                                    <p><strong>Hours:</strong> Monday-Friday, 7 AM - 7 PM CST</p>
+                                </div>
+                                <button class="btn-primary">Call Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Email Support -->
+                    <div class="card">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-accent-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-lg font-semibold text-text-primary mb-2">Email Support</h3>
+                                <p class="text-text-secondary mb-4">Send detailed questions and receive comprehensive responses.</p>
+                                <div class="text-sm text-text-muted mb-3">
+                                    <p><strong>Email:</strong> support@agriaiVision.com</p>
+                                    <p><strong>Response time:</strong> Within 4 hours during business days</p>
+                                </div>
+                                <button class="bg-accent text-white font-semibold py-3 px-6 rounded-lg hover:bg-accent-600 transition-colors">Send Email</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Troubleshooting Section -->
+    <section id="troubleshooting" class="py-16 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-text-primary mb-4">Troubleshooting Guide</h2>
+                <p class="text-lg text-text-secondary">Quick solutions to common technical issues</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Troubleshooting Category 1 -->
+                <div class="card">
+                    <h3 class="text-lg font-semibold text-text-primary mb-4">Upload Issues</h3>
+                    <div class="space-y-4">
+                        <div class="border-l-4 border-warning pl-4">
+                            <h4 class="font-medium text-text-primary mb-1">Image won't upload</h4>
+                            <p class="text-text-secondary text-sm">Check your internet connection and ensure image is under 10MB. Supported formats: JPG, PNG, HEIC.</p>
+                        </div>
+                        <div class="border-l-4 border-warning pl-4">
+                            <h4 class="font-medium text-text-primary mb-1">Upload taking too long</h4>
+                            <p class="text-text-secondary text-sm">Large images may take time. Try compressing the image or switching to a stronger Wi-Fi connection.</p>
+                        </div>
+                        <div class="border-l-4 border-warning pl-4">
+                            <h4 class="font-medium text-text-primary mb-1">Camera not working</h4>
+                            <p class="text-text-secondary text-sm">Allow camera permissions in your browser settings. Refresh the page and try again.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Troubleshooting Category 2 -->
+                <div class="card">
+                    <h3 class="text-lg font-semibold text-text-primary mb-4">Analysis Problems</h3>
+                    <div class="space-y-4">
+                        <div class="border-l-4 border-error pl-4">
+                            <h4 class="font-medium text-text-primary mb-1">Low confidence results</h4>
+                            <p class="text-text-secondary text-sm">Take clearer photos with better lighting. Focus on affected plant parts and avoid shadows.</p>
+                        </div>
+                        <div class="border-l-4 border-error pl-4">
+                            <h4 class="font-medium text-text-primary mb-1">Incorrect diagnosis</h4>
+                            <p class="text-text-secondary text-sm">Provide feedback through the results page. Include multiple angles and close-up shots for better accuracy.</p>
+                        </div>
+                        <div class="border-l-4 border-error pl-4">
+                            <h4 class="font-medium text-text-primary mb-1">Analysis stuck processing</h4>
+                            <p class="text-text-secondary text-sm">Wait 2-3 minutes, then refresh the page. If issue persists, try uploading again.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Troubleshooting Category 3 -->
+                <div class="card">
+                    <h3 class="text-lg font-semibold text-text-primary mb-4">Account & Access</h3>
+                    <div class="space-y-4">
+                        <div class="border-l-4 border-primary pl-4">
+                            <h4 class="font-medium text-text-primary mb-1">Can't access history</h4>
+                            <p class="text-text-secondary text-sm">Ensure you're logged in with the same account. Clear browser cache if issues persist.</p>
+                        </div>
+                        <div class="border-l-4 border-primary pl-4">
+                            <h4 class="font-medium text-text-primary mb-1">Forgot password</h4>
+                            <p class="text-text-secondary text-sm">Use the "Forgot Password" link on the login page. Check your email for reset instructions.</p>
+                        </div>
+                        <div class="border-l-4 border-primary pl-4">
+                            <h4 class="font-medium text-text-primary mb-1">Account not syncing</h4>
+                            <p class="text-text-secondary text-sm">Log out and log back in. Ensure you have a stable internet connection.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Troubleshooting Category 4 -->
+                <div class="card">
+                    <h3 class="text-lg font-semibold text-text-primary mb-4">Mobile App Issues</h3>
+                    <div class="space-y-4">
+                        <div class="border-l-4 border-secondary pl-4">
+                            <h4 class="font-medium text-text-primary mb-1">App crashes frequently</h4>
+                            <p class="text-text-secondary text-sm">Update to the latest version. Restart your device and ensure sufficient storage space.</p>
+                        </div>
+                        <div class="border-l-4 border-secondary pl-4">
+                            <h4 class="font-medium text-text-primary mb-1">Offline mode not working</h4>
+                            <p class="text-text-secondary text-sm">Enable offline mode in settings. Ensure you've downloaded the offline diagnostic models.</p>
+                        </div>
+                        <div class="border-l-4 border-secondary pl-4">
+                            <h4 class="font-medium text-text-primary mb-1">Push notifications not received</h4>
+                            <p class="text-text-secondary text-sm">Check notification permissions in device settings. Verify notification preferences in the app.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <p class="text-text-secondary mb-4">Still having issues? Our support team is here to help.</p>
+                <button class="btn-primary" onclick="scrollToSection('contact')">
+                    <svg class="inline-block w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                    </svg>
+                    Contact Support
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-text-primary text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <svg class="h-8 w-8 text-primary-200" viewBox="0 0 40 40" fill="currentColor">
+                            <path d="M20 2C18.9 2 18 2.9 18 4V6H16C14.9 6 14 6.9 14 8V10C14 11.1 14.9 12 16 12H18V14C18 15.1 18.9 16 20 16S22 15.1 22 14V12H24C25.1 12 26 11.1 26 10V8C26 6.9 25.1 6 24 6H22V4C22 2.9 21.1 2 20 2Z"/>
+                            <path d="M8 18C6.9 18 6 18.9 6 20V22C6 23.1 6.9 24 8 24H10V26C10 27.1 10.9 28 12 28S14 27.1 14 26V24H16C17.1 24 18 23.1 18 22V20C18 18.9 17.1 18 16 18H8Z"/>
+                            <circle cx="20" cy="30" r="8" fill="currentColor" opacity="0.7"/>
+                        </svg>
+                        <span class="ml-2 text-xl font-bold">AgriAIVision</span>
+                    </div>
+                    <p class="text-gray-300 mb-4">Transforming crop disease detection with AI-powered precision. From uncertainty to action in seconds.</p>
+                    <div class="flex space-x-4">
+                        <a href="javascript:void(0)" class="text-gray-300 hover:text-primary-200 transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-gray-300 hover:text-primary-200 transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-gray-300 hover:text-primary-200 transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="upload_center.html" class="text-gray-300 hover:text-primary-200 transition-colors">Upload Image</a></li>
+                        <li><a href="history_archive.html" class="text-gray-300 hover:text-primary-200 transition-colors">View History</a></li>
+                        <li><a href="results_dashboard.html" class="text-gray-300 hover:text-primary-200 transition-colors">Results</a></li>
+                        <li><a href="help_center.html" class="text-gray-300 hover:text-primary-200 transition-colors">Help Center</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="help_center.html" class="text-gray-300 hover:text-primary-200 transition-colors">FAQ</a></li>
+                        <li><a href="help_center.html" class="text-gray-300 hover:text-primary-200 transition-colors">Contact Us</a></li>
+                        <li><a href="javascript:void(0)" class="text-gray-300 hover:text-primary-200 transition-colors">Privacy Policy</a></li>
+                        <li><a href="javascript:void(0)" class="text-gray-300 hover:text-primary-200 transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-300">© 2025 AgriAIVision. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // FAQ toggle functionality
+        function toggleFAQ(faqId) {
+            const content = document.getElementById(faqId + '-content');
+            const icon = document.getElementById(faqId + '-icon');
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Smooth scroll to section
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+
+        // Search functionality
+        document.getElementById('help-search').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            // In a real application, this would filter help content
+            console.log('Searching for:', searchTerm);
+        });
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+            
+            // Show success message
+            alert('Thank you for your consultation request! Our experts will contact you within 24 hours.');
+            
+            // Reset form
+            e.target.reset();
+        });
+
+        // Live chat functionality
+        document.querySelector('button:contains("Start Live Chat")') && 
+        document.querySelector('button:contains("Start Live Chat")').addEventListener('click', function() {
+            // In a real application, this would open a chat widget
+            alert('Live chat feature will be available soon. Please use the contact form or call us directly.');
+        });
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add any initialization code here
+            console.log('Help Center loaded successfully');
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

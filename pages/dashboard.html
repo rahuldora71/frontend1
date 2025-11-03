@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard Demo</title>
+  <link rel="stylesheet" href="css/main.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-r from-white to-green-100 min-h-screen flex flex-col items-center justify-center">
+  <script>
+    if (!localStorage.getItem("isLoggedIn")) {
+      window.location.href = "index.html";
+    }
+  </script>
+  <div class="bg-white/80 p-10 rounded-xl shadow-lg text-center">
+    <h1 class="text-3xl font-bold text-green-800 mb-4">Welcome to Dashboard!</h1>
+    <p class="text-lg text-green-700">You are logged in as <span class="font-semibold text-orange-500">kirtansharma@gmail.com</span></p>
+    <button onclick="localStorage.removeItem('isLoggedIn');window.location.href='index.html';"
+      class="mt-10 bg-orange-500 text-white py-2 px-6 rounded-lg font-bold hover:bg-orange-400">Logout</button>
+  </div>
+</body>
+</html>

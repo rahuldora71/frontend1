@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Center - AgriAIVision</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <meta name="description" content="Upload crop images for AI-powered disease diagnosis. Mobile-optimized camera integration with guided photography tips for accurate analysis.">
+    <meta name="theme-color" content="#2E7D32">
+  
+  <script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fagriaivisi8506back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body class="bg-background min-h-screen">
+    <!-- Navigation Header -->
+    <header class="bg-surface shadow-light sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <svg class="h-10 w-10 text-primary" viewBox="0 0 40 40" fill="currentColor">
+                            <path d="M20 2C18.9 2 18 2.9 18 4V6H16C14.9 6 14 6.9 14 8V10C14 11.1 14.9 12 16 12H18V14C18 15.1 18.9 16 20 16S22 15.1 22 14V12H24C25.1 12 26 11.1 26 10V8C26 6.9 25.1 6 24 6H22V4C22 2.9 21.1 2 20 2Z"/>
+                            <path d="M8 18C6.9 18 6 18.9 6 20V22C6 23.1 6.9 24 8 24H10V26C10 27.1 10.9 28 12 28S14 27.1 14 26V24H16C17.1 24 18 23.1 18 22V20C18 18.9 17.1 18 16 18H8Z"/>
+                            <path d="M32 18C30.9 18 30 18.9 30 20V22C30 23.1 30.9 24 32 24H34V26C34 27.1 34.9 28 36 28S38 27.1 38 26V24H40C41.1 24 42 23.1 42 22V20C42 18.9 41.1 18 40 18H32Z"/>
+                            <circle cx="20" cy="30" r="8" fill="currentColor" opacity="0.7"/>
+                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <h1 class="text-xl font-bold text-primary">AgriAIVision</h1>
+                        <p class="text-xs text-text-muted">AI Crop Diagnostics</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="homepage.html" class="text-text-secondary hover:text-primary px-3 py-2 rounded-md text-sm transition-colors">Home</a>
+                        <a href="upload_center.html" class="text-primary font-semibold px-3 py-2 rounded-md text-sm">Upload</a>
+                        <a href="history_archive.html" class="text-text-secondary hover:text-primary px-3 py-2 rounded-md text-sm transition-colors">History</a>
+                        <a href="results_dashboard.html" class="text-text-secondary hover:text-primary px-3 py-2 rounded-md text-sm transition-colors">Results</a>
+                        <a href="help_center.html" class="text-text-secondary hover:text-primary px-3 py-2 rounded-md text-sm transition-colors">Help</a>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button type="button" class="text-text-secondary hover:text-primary p-2" id="mobile-menu-button">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Menu -->
+            <div class="md:hidden hidden" id="mobile-menu">
+                <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-surface-50 rounded-lg mt-2">
+                    <a href="homepage.html" class="text-text-secondary hover:text-primary block px-3 py-2 rounded-md text-base transition-colors">Home</a>
+                    <a href="upload_center.html" class="text-primary font-semibold block px-3 py-2 rounded-md text-base">Upload</a>
+                    <a href="history_archive.html" class="text-text-secondary hover:text-primary block px-3 py-2 rounded-md text-base transition-colors">History</a>
+                    <a href="results_dashboard.html" class="text-text-secondary hover:text-primary block px-3 py-2 rounded-md text-base transition-colors">Results</a>
+                    <a href="help_center.html" class="text-text-secondary hover:text-primary block px-3 py-2 rounded-md text-base transition-colors">Help</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Page Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl lg:text-4xl font-bold text-text-primary mb-4">Upload Center</h1>
+            <p class="text-lg text-text-secondary max-w-2xl mx-auto">
+                Capture or upload crop images for instant AI-powered disease analysis. Get accurate diagnosis in seconds.
+            </p>
+            
+            <!-- Backend API Status Indicator -->
+            <div class="mt-4 flex justify-center">
+                <div class="flex items-center space-x-4 bg-surface border border-primary-200 rounded-lg px-4 py-2">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-2 h-2 bg-success rounded-full animate-pulse-slow" id="api-status"></div>
+                        <span class="text-sm text-text-muted" id="api-status-text">API Connected</span>
+                    </div>
+                    <div class="border-l border-border-light pl-4">
+                        <span class="text-sm text-text-muted">Max: 10MB • Formats: JPEG, PNG, WebP</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Upload Section -->
+            <div class="lg:col-span-2">
+                <!-- Upload Area -->
+                <div class="card-diagnostic mb-6">
+                    <div class="text-center">
+                        <div id="upload-area" class="border-2 border-dashed border-border-light rounded-lg p-8 transition-all duration-300 hover:border-primary-300 hover:bg-primary-50 interactive-hover">
+                            <div id="upload-placeholder" class="space-y-4">
+                                <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto pulse-glow">
+                                    <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-text-primary mb-2">Take or Upload Photo</h3>
+                                    <p class="text-text-muted mb-4">Drag and drop images here, or click to select files</p>
+                                    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                                        <button id="camera-btn" class="btn-primary">
+                                            <svg class="inline-block w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                                            </svg>
+                                            Use Camera
+                                        </button>
+                                        <button id="file-btn" class="btn-secondary">
+                                            <svg class="inline-block w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                                            </svg>
+                                            Choose Files
+                                        </button>
+                                        <button id="batch-upload-btn" class="bg-accent text-white font-semibold py-3 px-6 rounded-lg hover:bg-accent-600 transition-colors">
+                                            <svg class="inline-block w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                                            </svg>
+                                            Batch Upload
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Image Preview Area -->
+                            <div id="image-preview" class="hidden">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="preview-grid">
+                                    <!-- Preview images will be inserted here -->
+                                </div>
+                                <div class="mt-4 flex justify-between items-center">
+                                    <button id="clear-images" class="text-text-muted hover:text-error transition-colors">
+                                        <svg class="inline-block w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                        </svg>
+                                        Clear All Images
+                                    </button>
+                                    <div class="text-sm text-text-muted">
+                                        <span id="file-count">0</span> files selected • <span id="total-size">0MB</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hidden File Input -->
+                        <input type="file" id="file-input" class="hidden" accept="image/*" multiple capture="environment">
+                    </div>
+                </div>
+
+                <!-- Enhanced Crop Type Selection -->
+                <div class="card mb-6" id="crop-selection" style="display: none;">
+                    <h3 class="text-lg font-semibold text-text-primary mb-4 flex items-center">
+                        <svg class="w-5 h-5 text-primary mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                        </svg>
+                        Select Crop Type
+                    </h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 mb-4">
+                        <button class="crop-type-btn p-4 border border-border-light rounded-lg hover:border-primary hover:bg-primary-50 transition-all duration-200 interactive-hover" data-crop="corn">
+                            <div class="text-center">
+                                <div class="w-10 h-10 bg-accent-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                    <svg class="w-5 h-5 text-accent" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" />
+                                    </svg>
+                                </div>
+                                <span class="text-sm font-medium text-text-primary">Corn</span>
+                                <p class="text-xs text-text-muted mt-1">Maize, sweet corn</p>
+                            </div>
+                        </button>
+                        <button class="crop-type-btn p-4 border border-border-light rounded-lg hover:border-primary hover:bg-primary-50 transition-all duration-200 interactive-hover" data-crop="wheat">
+                            <div class="text-center">
+                                <div class="w-10 h-10 bg-secondary-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                    <svg class="w-5 h-5 text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </div>
+                                <span class="text-sm font-medium text-text-primary">Wheat</span>
+                                <p class="text-xs text-text-muted mt-1">Winter, spring wheat</p>
+                            </div>
+                        </button>
+                        <button class="crop-type-btn p-4 border border-border-light rounded-lg hover:border-primary hover:bg-primary-50 transition-all duration-200 interactive-hover" data-crop="soybeans">
+                            <div class="text-center">
+                                <div class="w-10 h-10 bg-success-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                    <svg class="w-5 h-5 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                                <span class="text-sm font-medium text-text-primary">Soybeans</span>
+                                <p class="text-xs text-text-muted mt-1">Edamame, field beans</p>
+                            </div>
+                        </button>
+                        <button class="crop-type-btn p-4 border border-border-light rounded-lg hover:border-primary hover:bg-primary-50 transition-all duration-200 interactive-hover" data-crop="tomatoes">
+                            <div class="text-center">
+                                <div class="w-10 h-10 bg-error-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                    <svg class="w-5 h-5 text-error" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                                <span class="text-sm font-medium text-text-primary">Tomatoes</span>
+                                <p class="text-xs text-text-muted mt-1">Cherry, beefsteak</p>
+                            </div>
+                        </button>
+                        <button class="crop-type-btn p-4 border border-border-light rounded-lg hover:border-primary hover:bg-primary-50 transition-all duration-200 interactive-hover" data-crop="potatoes">
+                            <div class="text-center">
+                                <div class="w-10 h-10 bg-warning-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                    <svg class="w-5 h-5 text-warning" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" />
+                                        <path fill-rule="evenodd" d="M4 5a2 2 0 012-2v1a1 1 0 102 0V3a2 2 0 012 2v6a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm2.5 7a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                                <span class="text-sm font-medium text-text-primary">Potatoes</span>
+                                <p class="text-xs text-text-muted mt-1">Russet, red, fingerling</p>
+                            </div>
+                        </button>
+                        <button class="crop-type-btn p-4 border border-border-light rounded-lg hover:border-primary hover:bg-primary-50 transition-all duration-200 interactive-hover" data-crop="rice">
+                            <div class="text-center">
+                                <div class="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                    <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z" />
+                                        <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z" />
+                                    </svg>
+                                </div>
+                                <span class="text-sm font-medium text-text-primary">Rice</span>
+                                <p class="text-xs text-text-muted mt-1">Long grain, basmati</p>
+                            </div>
+                        </button>
+                        <button class="crop-type-btn p-4 border border-border-light rounded-lg hover:border-primary hover:bg-primary-50 transition-all duration-200 interactive-hover" data-crop="cotton">
+                            <div class="text-center">
+                                <div class="w-10 h-10 bg-surface-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                    <svg class="w-5 h-5 text-text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 2L3 7v11a1 1 0 001 1h12a1 1 0 001-1V7l-7-5zM10 4.414L5 8v9h10V8l-5-3.586z" clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                                <span class="text-sm font-medium text-text-primary">Cotton</span>
+                                <p class="text-xs text-text-muted mt-1">Upland, pima</p>
+                            </div>
+                        </button>
+                        <button class="crop-type-btn p-4 border border-border-light rounded-lg hover:border-primary hover:bg-primary-50 transition-all duration-200 interactive-hover" data-crop="other">
+                            <div class="text-center">
+                                <div class="w-10 h-10 bg-text-light rounded-full flex items-center justify-center mx-auto mb-3">
+                                    <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                                <span class="text-sm font-medium text-text-primary">Other</span>
+                                <p class="text-xs text-text-muted mt-1">Custom crop type</p>
+                            </div>
+                        </button>
+                    </div>
+                    
+                    <!-- Custom Crop Input -->
+                    <div id="custom-crop-input" class="hidden mt-4">
+                        <label class="block text-sm font-medium text-text-primary mb-2">Specify Crop Type:</label>
+                        <input type="text" id="custom-crop-field" class="input-field" placeholder="Enter crop name (e.g., lettuce, cabbage, barley)">
+                    </div>
+                </div>
+
+                <!-- Analysis Button -->
+                <div class="text-center" id="analyze-section" style="display: none;">
+                    <button id="analyze-btn" class="btn-primary text-lg px-8 py-4 w-full sm:w-auto animate-glow">
+                        <svg class="inline-block w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                        Analyze Images
+                    </button>
+                </div>
+
+                <!-- Enhanced Progress Indicator -->
+                <div id="progress-section" class="hidden mt-6">
+                    <div class="card gradient-surface">
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse-slow">
+                                <svg class="w-10 h-10 text-primary animate-spin" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-text-primary mb-3">Analyzing Your Images</h3>
+                            <p class="text-text-muted mb-6">Our AI is examining your crop images for disease detection...</p>
+                            
+                            <!-- Enhanced Progress Bar -->
+                            <div class="w-full bg-border-light rounded-full h-3 mb-4">
+                                <div id="progress-bar" class="bg-gradient-to-r from-primary to-secondary h-3 rounded-full transition-all duration-500 animate-glow" style="width: 0%"></div>
+                            </div>
+                            
+                            <!-- Progress Steps -->
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                                <div class="flex flex-col items-center p-3 rounded-lg bg-primary-50" id="step-1">
+                                    <div class="w-8 h-8 bg-primary-200 rounded-full flex items-center justify-center mb-2">
+                                        <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                        </svg>
+                                    </div>
+                                    <span class="text-sm font-medium text-primary">Processing</span>
+                                </div>
+                                <div class="flex flex-col items-center p-3 rounded-lg bg-surface-100" id="step-2">
+                                    <div class="w-8 h-8 bg-surface-200 rounded-full flex items-center justify-center mb-2">
+                                        <svg class="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                                        </svg>
+                                    </div>
+                                    <span class="text-sm text-text-muted">Analysis</span>
+                                </div>
+                                <div class="flex flex-col items-center p-3 rounded-lg bg-surface-100" id="step-3">
+                                    <div class="w-8 h-8 bg-surface-200 rounded-full flex items-center justify-center mb-2">
+                                        <svg class="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                        </svg>
+                                    </div>
+                                    <span class="text-sm text-text-muted">Results</span>
+                                </div>
+                            </div>
+                            
+                            <p class="text-sm text-text-muted" id="progress-text">Initializing analysis...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enhanced Photography Tips Sidebar -->
+            <div class="lg:col-span-1">
+                <!-- Interactive Photography Guide -->
+                <div class="card mb-6">
+                    <h3 class="text-lg font-semibold text-text-primary mb-4 flex items-center">
+                        <svg class="w-5 h-5 text-primary mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Photography Guide
+                        <span class="ml-auto bg-accent-100 text-accent text-xs px-2 py-1 rounded-full">Interactive</span>
+                    </h3>
+                    
+                    <!-- Expandable Tips -->
+                    <div class="space-y-4">
+                        <div class="border border-border-light rounded-lg overflow-hidden">
+                            <button class="w-full px-4 py-3 text-left bg-surface hover:bg-primary-50 transition-colors flex items-center justify-between" onclick="toggleTip('lighting')">
+                                <div class="flex items-center">
+                                    <div class="w-6 h-6 bg-success-100 rounded-full flex items-center justify-center flex-shrink-0 mr-3">
+                                        <svg class="w-3 h-3 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd" />
+                                        </svg>
+                                    </div>
+                                    <span class="font-medium text-text-primary">Optimal Lighting</span>
+                                </div>
+                                <svg class="w-4 h-4 text-text-muted transition-transform" id="lighting-icon">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div class="hidden px-4 py-3 bg-primary-50 border-t border-primary-100" id="lighting-content">
+                                <p class="text-sm text-text-secondary mb-3">Use natural daylight for best results. Avoid shadows and direct sunlight.</p>
+                                <div class="grid grid-cols-2 gap-2 text-xs">
+                                    <div class="bg-success-100 text-success-800 p-2 rounded">
+                                        <strong>✓ Do:</strong> Cloudy/overcast days
+                                    </div>
+                                    <div class="bg-error-100 text-error-800 p-2 rounded">
+                                        <strong>✗ Avoid:</strong> Harsh noon sun
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border border-border-light rounded-lg overflow-hidden">
+                            <button class="w-full px-4 py-3 text-left bg-surface hover:bg-primary-50 transition-colors flex items-center justify-between" onclick="toggleTip('focus')">
+                                <div class="flex items-center">
+                                    <div class="w-6 h-6 bg-success-100 rounded-full flex items-center justify-center flex-shrink-0 mr-3">
+                                        <svg class="w-3 h-3 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                        </svg>
+                                    </div>
+                                    <span class="font-medium text-text-primary">Sharp Focus</span>
+                                </div>
+                                <svg class="w-4 h-4 text-text-muted transition-transform" id="focus-icon">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div class="hidden px-4 py-3 bg-primary-50 border-t border-primary-100" id="focus-content">
+                                <p class="text-sm text-text-secondary mb-3">Capture affected areas clearly. Fill the frame with symptoms.</p>
+                                <div class="space-y-2 text-xs">
+                                    <div class="flex items-center">
+                                        <span class="w-2 h-2 bg-primary rounded-full mr-2"></span>
+                                        <span>Distance: 6-12 inches from plant</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <span class="w-2 h-2 bg-primary rounded-full mr-2"></span>
+                                        <span>Focus on diseased areas</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border border-border-light rounded-lg overflow-hidden">
+                            <button class="w-full px-4 py-3 text-left bg-surface hover:bg-primary-50 transition-colors flex items-center justify-between" onclick="toggleTip('angles')">
+                                <div class="flex items-center">
+                                    <div class="w-6 h-6 bg-success-100 rounded-full flex items-center justify-center flex-shrink-0 mr-3">
+                                        <svg class="w-3 h-3 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                        </svg>
+                                    </div>
+                                    <span class="font-medium text-text-primary">Multiple Angles</span>
+                                </div>
+                                <svg class="w-4 h-4 text-text-muted transition-transform" id="angles-icon">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div class="hidden px-4 py-3 bg-primary-50 border-t border-primary-100" id="angles-content">
+                                <p class="text-sm text-text-secondary mb-3">Take photos from different angles to show the full extent of symptoms.</p>
+                                <div class="grid grid-cols-3 gap-1 text-xs text-center">
+                                    <div class="bg-surface p-2 rounded">Top view</div>
+                                    <div class="bg-surface p-2 rounded">Side view</div>
+                                    <div class="bg-surface p-2 rounded">Close-up</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border border-border-light rounded-lg overflow-hidden">
+                            <button class="w-full px-4 py-3 text-left bg-surface hover:bg-primary-50 transition-colors flex items-center justify-between" onclick="toggleTip('stability')">
+                                <div class="flex items-center">
+                                    <div class="w-6 h-6 bg-success-100 rounded-full flex items-center justify-center flex-shrink-0 mr-3">
+                                        <svg class="w-3 h-3 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                        </svg>
+                                    </div>
+                                    <span class="font-medium text-text-primary">Camera Stability</span>
+                                </div>
+                                <svg class="w-4 h-4 text-text-muted transition-transform" id="stability-icon">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div class="hidden px-4 py-3 bg-primary-50 border-t border-primary-100" id="stability-content">
+                                <p class="text-sm text-text-secondary mb-3">Keep the camera steady to avoid blurry images.</p>
+                                <div class="space-y-2 text-xs">
+                                    <div class="flex items-center">
+                                        <span class="w-2 h-2 bg-warning rounded-full mr-2"></span>
+                                        <span>Use both hands to hold device</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <span class="w-2 h-2 bg-warning rounded-full mr-2"></span>
+                                        <span>Brace against stable surface</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <span class="w-2 h-2 bg-warning rounded-full mr-2"></span>
+                                        <span>Take multiple shots</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enhanced Image Quality Assessment -->
+                <div class="card mb-6" id="quality-assessment" style="display: none;">
+                    <h3 class="text-lg font-semibold text-text-primary mb-4 flex items-center">
+                        <svg class="w-5 h-5 text-primary mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Image Quality Check
+                        <span class="ml-auto bg-success-100 text-success text-xs px-2 py-1 rounded-full">Auto</span>
+                    </h3>
+                    <div class="space-y-3" id="quality-checks">
+                        <!-- Quality checks will be inserted here -->
+                    </div>
+                    <div class="mt-4 p-3 bg-primary-50 rounded-lg">
+                        <div class="flex items-center">
+                            <svg class="w-5 h-5 text-primary mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span class="text-sm text-primary font-medium">Overall Quality Score: <span id="quality-score">Calculating...</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enhanced Recent Uploads -->
+                <div class="card">
+                    <h3 class="text-lg font-semibold text-text-primary mb-4 flex items-center">
+                        <svg class="w-5 h-5 text-primary mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Recent Uploads
+                    </h3>
+                    <div class="space-y-3" id="recent-uploads">
+                        <div class="flex items-center space-x-3 p-2 hover:bg-surface-50 rounded-lg transition-colors interactive-hover">
+                            <img src="https://images.unsplash.com/photo-1590309309902-28abbbbfb466" 
+                                 alt="Corn leaf showing early blight symptoms with brown spots" 
+                                 class="w-12 h-12 rounded-lg object-cover shadow-diagnostic"
+                                 onerror="this.src='https://images.pexels.com/photos/2132227/pexels-photo-2132227.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&dpr=2'; this.onerror=null;">
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-text-primary">Corn - Early Blight</p>
+                                <p class="text-xs text-text-muted">Nov 3, 2025 • 98.5% confidence</p>
+                                <div class="flex items-center mt-1">
+                                    <div class="w-2 h-2 bg-success rounded-full mr-1"></div>
+                                    <span class="text-xs text-success">Treatment available</span>
+                                </div>
+                            </div>
+                            <a href="results_dashboard.html" class="text-primary hover:text-primary-700 transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                                </svg>
+                            </a>
+                        </div>
+                        <div class="flex items-center space-x-3 p-2 hover:bg-surface-50 rounded-lg transition-colors interactive-hover">
+                            <img src="https://images.unsplash.com/photo-1713963579752-5a77c45a134d" 
+                                 alt="Wheat plant with rust disease showing orange pustules on leaves" 
+                                 class="w-12 h-12 rounded-lg object-cover shadow-diagnostic"
+                                 onerror="this.src='https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?q=80&w=100&auto=format&fit=crop'; this.onerror=null;">
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-text-primary">Wheat - Rust Disease</p>
+                                <p class="text-xs text-text-muted">Nov 2, 2025 • 96.2% confidence</p>
+                                <div class="flex items-center mt-1">
+                                    <div class="w-2 h-2 bg-warning rounded-full mr-1"></div>
+                                    <span class="text-xs text-warning">Monitor closely</span>
+                                </div>
+                            </div>
+                            <a href="results_dashboard.html" class="text-primary hover:text-primary-700 transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                                </svg>
+                            </a>
+                        </div>
+                        <div class="flex items-center space-x-3 p-2 hover:bg-surface-50 rounded-lg transition-colors interactive-hover">
+                            <img src="https://images.unsplash.com/photo-1675406265301-35ca608ad2be" 
+                                 alt="Tomato plant leaves showing late blight disease with dark lesions" 
+                                 class="w-12 h-12 rounded-lg object-cover shadow-diagnostic"
+                                 onerror="this.src='https://images.pixabay.com/photo/2016/08/25/20/18/wheat-1620505_1280.jpg'; this.onerror=null;">
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-text-primary">Tomato - Late Blight</p>
+                                <p class="text-xs text-text-muted">Nov 1, 2025 • 94.8% confidence</p>
+                                <div class="flex items-center mt-1">
+                                    <div class="w-2 h-2 bg-error rounded-full mr-1"></div>
+                                    <span class="text-xs text-error">Immediate action</span>
+                                </div>
+                            </div>
+                            <a href="results_dashboard.html" class="text-primary hover:text-primary-700 transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-border-light flex justify-between items-center">
+                        <a href="history_archive.html" class="text-primary hover:text-primary-700 text-sm font-medium transition-colors">
+                            View All History →
+                        </a>
+                        <button class="text-xs text-text-muted hover:text-primary transition-colors" onclick="refreshRecentUploads()">
+                            <svg class="inline w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                            Refresh
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-text-primary text-white py-12 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <svg class="h-8 w-8 text-primary-200" viewBox="0 0 40 40" fill="currentColor">
+                            <path d="M20 2C18.9 2 18 2.9 18 4V6H16C14.9 6 14 6.9 14 8V10C14 11.1 14.9 12 16 12H18V14C18 15.1 18.9 16 20 16S22 15.1 22 14V12H24C25.1 12 26 11.1 26 10V8C26 6.9 25.1 6 24 6H22V4C22 2.9 21.1 2 20 2Z"/>
+                            <path d="M8 18C6.9 18 6 18.9 6 20V22C6 23.1 6.9 24 8 24H10V26C10 27.1 10.9 28 12 28S14 27.1 14 26V24H16C17.1 24 18 23.1 18 22V20C18 18.9 17.1 18 16 18H8Z"/>
+                            <circle cx="20" cy="30" r="8" fill="currentColor" opacity="0.7"/>
+                        </svg>
+                        <span class="ml-2 text-xl font-bold">AgriAIVision</span>
+                    </div>
+                    <p class="text-gray-300 mb-4">Transforming crop disease detection with AI-powered precision. From uncertainty to action in seconds.</p>
+                    <div class="flex space-x-4">
+                        <a href="javascript:void(0)" class="text-gray-300 hover:text-primary-200 transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-gray-300 hover:text-primary-200 transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-gray-300 hover:text-primary-200 transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="upload_center.html" class="text-gray-300 hover:text-primary-200 transition-colors">Upload Image</a></li>
+                        <li><a href="history_archive.html" class="text-gray-300 hover:text-primary-200 transition-colors">View History</a></li>
+                        <li><a href="results_dashboard.html" class="text-gray-300 hover:text-primary-200 transition-colors">Results</a></li>
+                        <li><a href="help_center.html" class="text-gray-300 hover:text-primary-200 transition-colors">Help Center</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="help_center.html" class="text-gray-300 hover:text-primary-200 transition-colors">FAQ</a></li>
+                        <li><a href="help_center.html" class="text-gray-300 hover:text-primary-200 transition-colors">Contact Us</a></li>
+                        <li><a href="javascript:void(0)" class="text-gray-300 hover:text-primary-200 transition-colors">Privacy Policy</a></li>
+                        <li><a href="javascript:void(0)" class="text-gray-300 hover:text-primary-200 transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-300">© 2025 AgriAIVision. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Enhanced Floating Quick Upload Button -->
+    <div class="fixed bottom-6 right-6 z-50 md:hidden">
+        <button id="quick-upload-btn" class="btn-primary rounded-full w-16 h-16 flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 animate-bounce-soft">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+        </button>
+    </div>
+
+    <script>
+        // Enhanced global variables
+        let selectedFiles = [];
+        let selectedCrop = '';
+        let analysisInProgress = false;
+        let totalFileSize = 0;
+        let qualityScores = {};
+        
+        // Backend API configuration
+        const API_CONFIG = {
+            baseURL: window.location.origin + '/api/v1',
+            timeout: 30000,
+            maxRetries: 3,
+            maxFileSize: 10 * 1024 * 1024, // 10MB
+            supportedFormats: ['image/jpeg', 'image/png', 'image/webp', 'image/heic']
+        };
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Enhanced file input handling
+        const fileInput = document.getElementById('file-input');
+        const uploadArea = document.getElementById('upload-area');
+        const uploadPlaceholder = document.getElementById('upload-placeholder');
+        const imagePreview = document.getElementById('image-preview');
+        const previewGrid = document.getElementById('preview-grid');
+        const cropSelection = document.getElementById('crop-selection');
+        const analyzeSection = document.getElementById('analyze-section');
+        const qualityAssessment = document.getElementById('quality-assessment');
+
+        // Enhanced button event listeners
+        document.getElementById('camera-btn').addEventListener('click', function() {
+            fileInput.setAttribute('capture', 'environment');
+            fileInput.removeAttribute('multiple');
+            fileInput.click();
+        });
+
+        document.getElementById('file-btn').addEventListener('click', function() {
+            fileInput.removeAttribute('capture');
+            fileInput.setAttribute('multiple', 'multiple');
+            fileInput.click();
+        });
+
+        document.getElementById('batch-upload-btn').addEventListener('click', function() {
+            fileInput.removeAttribute('capture');
+            fileInput.setAttribute('multiple', 'multiple');
+            fileInput.click();
+        });
+
+        document.getElementById('quick-upload-btn').addEventListener('click', function() {
+            fileInput.setAttribute('capture', 'environment');
+            fileInput.removeAttribute('multiple');
+            fileInput.click();
+        });
+
+        // Enhanced drag and drop functionality
+        uploadArea.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            uploadArea.classList.add('border-primary-300', 'bg-primary-50');
+        });
+
+        uploadArea.addEventListener('dragleave', function(e) {
+            e.preventDefault();
+            uploadArea.classList.remove('border-primary-300', 'bg-primary-50');
+        });
+
+        uploadArea.addEventListener('drop', function(e) {
+            e.preventDefault();
+            uploadArea.classList.remove('border-primary-300', 'bg-primary-50');
+            const files = Array.from(e.dataTransfer.files).filter(file => 
+                API_CONFIG.supportedFormats.includes(file.type) && file.size <= API_CONFIG.maxFileSize
+            );
+            if (files.length > 0) {
+                handleFiles(files);
+            } else {
+                showErrorNotification('Please drop valid image files (max 10MB each)');
+            }
+        });
+
+        // Enhanced file input change handler
+        fileInput.addEventListener('change', function(e) {
+            const files = Array.from(e.target.files);
+            const validFiles = files.filter(file => 
+                API_CONFIG.supportedFormats.includes(file.type) && file.size <= API_CONFIG.maxFileSize
+            );
+            
+            if (validFiles.length !== files.length) {
+                showErrorNotification(`Some files were skipped. Only ${API_CONFIG.supportedFormats.join(', ')} files under 10MB are supported.`);
+            }
+            
+            if (validFiles.length > 0) {
+                handleFiles(validFiles);
+            }
+        });
+
+        // Enhanced handle file selection
+        function handleFiles(files) {
+            selectedFiles = [...selectedFiles, ...files];
+            totalFileSize = selectedFiles.reduce((sum, file) => sum + file.size, 0);
+            
+            displayImagePreviews();
+            showCropSelection();
+            assessImageQuality();
+            updateFileStats();
+        }
+
+        // Enhanced display image previews
+        function displayImagePreviews() {
+            previewGrid.innerHTML = '';
+            
+            selectedFiles.forEach((file, index) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const previewItem = document.createElement('div');
+                    previewItem.className = 'relative group animate-fade-in';
+                    previewItem.innerHTML = `
+                        <img src="${e.target.result}" alt="Crop image preview ${index + 1}" class="w-full h-32 object-cover rounded-lg shadow-diagnostic">
+                        <button class="absolute top-2 right-2 bg-error text-white rounded-full w-6 h-6 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover-glow" onclick="removeImage(${index})">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                        <div class="absolute bottom-2 left-2 bg-black bg-opacity-75 text-white text-xs px-2 py-1 rounded backdrop-blur-soft">
+                            ${(file.size / 1024 / 1024).toFixed(1)}MB
+                        </div>
+                        <div class="absolute top-2 left-2 bg-primary bg-opacity-90 text-white text-xs px-2 py-1 rounded backdrop-blur-soft">
+                            ${index + 1}
+                        </div>
+                    `;
+                    previewGrid.appendChild(previewItem);
+                };
+                reader.readAsDataURL(file);
+            });
+
+            uploadPlaceholder.style.display = 'none';
+            imagePreview.classList.remove('hidden');
+        }
+
+        // Enhanced remove image function
+        function removeImage(index) {
+            selectedFiles.splice(index, 1);
+            totalFileSize = selectedFiles.reduce((sum, file) => sum + file.size, 0);
+            
+            if (selectedFiles.length === 0) {
+                uploadPlaceholder.style.display = 'block';
+                imagePreview.classList.add('hidden');
+                cropSelection.style.display = 'none';
+                analyzeSection.style.display = 'none';
+                qualityAssessment.style.display = 'none';
+            } else {
+                displayImagePreviews();
+            }
+            
+            updateFileStats();
+        }
+
+        // Enhanced clear all images
+        document.getElementById('clear-images').addEventListener('click', function() {
+            selectedFiles = [];
+            selectedCrop = '';
+            totalFileSize = 0;
+            qualityScores = {};
+            
+            uploadPlaceholder.style.display = 'block';
+            imagePreview.classList.add('hidden');
+            cropSelection.style.display = 'none';
+            analyzeSection.style.display = 'none';
+            qualityAssessment.style.display = 'none';
+            
+            // Reset crop selection buttons
+            document.querySelectorAll('.crop-type-btn').forEach(btn => {
+                btn.classList.remove('border-primary', 'bg-primary-50');
+                btn.classList.add('border-border-light');
+            });
+            
+            updateFileStats();
+        });
+
+        // Update file statistics
+        function updateFileStats() {
+            document.getElementById('file-count').textContent = selectedFiles.length;
+            document.getElementById('total-size').textContent = (totalFileSize / 1024 / 1024).toFixed(1) + 'MB';
+        }
+
+        // Show crop selection
+        function showCropSelection() {
+            cropSelection.style.display = 'block';
+            cropSelection.classList.add('animate-slide-up');
+        }
+
+        // Enhanced crop type selection
+        document.querySelectorAll('.crop-type-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Reset all buttons
+                document.querySelectorAll('.crop-type-btn').forEach(b => {
+                    b.classList.remove('border-primary', 'bg-primary-50');
+                    b.classList.add('border-border-light');
+                });
+                
+                // Highlight selected button
+                this.classList.remove('border-border-light');
+                this.classList.add('border-primary', 'bg-primary-50');
+                
+                selectedCrop = this.dataset.crop;
+                
+                // Show custom input for "other" crop type
+                const customInput = document.getElementById('custom-crop-input');
+                if (selectedCrop === 'other') {
+                    customInput.classList.remove('hidden');
+                    customInput.classList.add('animate-slide-up');
+                } else {
+                    customInput.classList.add('hidden');
+                }
+                
+                showAnalyzeButton();
+            });
+        });
+
+        // Show analyze button
+        function showAnalyzeButton() {
+            if (selectedFiles.length > 0 && selectedCrop) {
+                analyzeSection.style.display = 'block';
+                analyzeSection.classList.add('animate-fade-in');
+            }
+        }
+
+        // Enhanced image quality assessment
+        function assessImageQuality() {
+            const qualityChecks = document.getElementById('quality-checks');
+            qualityChecks.innerHTML = '';
+
+            const checks = [
+                { name: 'Image Resolution', status: 'good', message: 'High resolution detected', weight: 0.25 },
+                { name: 'Lighting Conditions', status: 'warning', message: 'Could be brighter', weight: 0.30 },
+                { name: 'Focus Quality', status: 'good', message: 'Sharp and clear', weight: 0.25 },
+                { name: 'Subject Visibility', status: 'good', message: 'Plant clearly visible', weight: 0.20 }
+            ];
+
+            let totalScore = 0;
+
+            checks.forEach(check => {
+                const statusColor = check.status === 'good' ? 'success' : 'warning';
+                const score = check.status === 'good' ? 100 : 70;
+                totalScore += score * check.weight;
+                
+                const statusIcon = check.status === 'good' ? 
+                    '<path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />' :
+                    '<path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />';
+
+                const checkItem = document.createElement('div');
+                checkItem.className = 'flex items-center space-x-3 p-2 rounded-lg hover:bg-surface-50 transition-colors';
+                checkItem.innerHTML = `
+                    <div class="w-5 h-5 text-${statusColor} flex-shrink-0">
+                        <svg fill="currentColor" viewBox="0 0 20 20">
+                            ${statusIcon}
+                        </svg>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm font-medium text-text-primary">${check.name}</p>
+                        <p class="text-xs text-text-muted">${check.message}</p>
+                    </div>
+                    <div class="text-xs font-medium text-${statusColor}">
+                        ${score}%
+                    </div>
+                `;
+                qualityChecks.appendChild(checkItem);
+            });
+
+            // Update quality score
+            const scoreElement = document.getElementById('quality-score');
+            scoreElement.textContent = Math.round(totalScore) + '%';
+            
+            if (totalScore >= 90) {
+                scoreElement.className = 'text-success font-bold';
+            } else if (totalScore >= 70) {
+                scoreElement.className = 'text-warning font-bold';
+            } else {
+                scoreElement.className = 'text-error font-bold';
+            }
+
+            qualityAssessment.style.display = 'block';
+            qualityAssessment.classList.add('animate-slide-up');
+        }
+
+        // Enhanced analyze button handler
+        document.getElementById('analyze-btn').addEventListener('click', function() {
+            if (analysisInProgress) return;
+            
+            analysisInProgress = true;
+            
+            // Get final crop type
+            const finalCropType = selectedCrop === 'other' ? 
+                document.getElementById('custom-crop-field').value || 'unknown' : 
+                selectedCrop;
+            
+            startAnalysis(finalCropType);
+        });
+
+        // Enhanced start analysis process
+        function startAnalysis(cropType) {
+            const progressSection = document.getElementById('progress-section');
+            const progressBar = document.getElementById('progress-bar');
+            const progressText = document.getElementById('progress-text');
+            
+            progressSection.classList.remove('hidden');
+            progressSection.classList.add('animate-slide-up');
+            analyzeSection.style.display = 'none';
+            
+            let progress = 0;
+            const progressSteps = [
+                'Initializing analysis engine...',
+                'Processing image metadata...',
+                'Detecting crop features and boundaries...',
+                'Analyzing disease patterns and symptoms...',
+                'Cross-referencing with disease database...',
+                'Generating treatment recommendations...',
+                'Preparing detailed report...',
+                'Finalizing results and confidence scores...'
+            ];
+            
+            let currentStep = 0;
+            
+            const progressInterval = setInterval(() => {
+                const stepProgress = Math.random() * 12 + 8;
+                progress += stepProgress;
+                if (progress > 100) progress = 100;
+                
+                progressBar.style.width = progress + '%';
+                
+                // Update step indicators
+                const stepIndex = Math.floor((progress / 100) * 3);
+                for (let i = 1; i <= 3; i++) {
+                    const step = document.getElementById(`step-${i}`);
+                    if (i <= stepIndex + 1) {
+                        step.className = step.className.replace('bg-surface-100', 'bg-primary-50');
+                        step.querySelector('.w-8').className = step.querySelector('.w-8').className.replace('bg-surface-200', 'bg-primary-200');
+                        step.querySelector('svg').className = step.querySelector('svg').className.replace('text-text-muted', 'text-primary');
+                        step.querySelector('span').className = step.querySelector('span').className.replace('text-text-muted', 'text-primary font-medium');
+                    }
+                }
+                
+                // Update progress text
+                const textIndex = Math.floor((progress / 100) * progressSteps.length);
+                if (textIndex < progressSteps.length && textIndex !== currentStep) {
+                    currentStep = textIndex;
+                    progressText.textContent = progressSteps[textIndex];
+                }
+                
+                if (progress >= 100) {
+                    clearInterval(progressInterval);
+                    progressText.textContent = 'Analysis complete! Redirecting to results...';
+                    setTimeout(() => {
+                        // Store analysis data for results page
+                        const analysisData = {
+                            cropType: cropType,
+                            fileCount: selectedFiles.length,
+                            totalSize: totalFileSize,
+                            timestamp: new Date().toISOString(),
+                            confidence: 0.98 + Math.random() * 0.02
+                        };
+                        localStorage.setItem('latestAnalysis', JSON.stringify(analysisData));
+                        
+                        // Redirect to results page
+                        window.location.href = 'results_dashboard.html';
+                    }, 1500);
+                }
+            }, 300);
+        }
+
+        // Photography tip toggle functions
+        function toggleTip(tipName) {
+            const content = document.getElementById(`${tipName}-content`);
+            const icon = document.getElementById(`${tipName}-icon`);
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                content.classList.add('animate-slide-up');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Enhanced offline storage functionality
+        function saveToOfflineStorage() {
+            if ('localStorage' in window) {
+                const offlineData = {
+                    images: selectedFiles.map(file => ({
+                        name: file.name,
+                        size: file.size,
+                        type: file.type,
+                        lastModified: file.lastModified
+                    })),
+                    crop: selectedCrop,
+                    timestamp: new Date().toISOString(),
+                    qualityScores: qualityScores
+                };
+                
+                localStorage.setItem('agri_offline_upload', JSON.stringify(offlineData));
+                showSuccessNotification('Images saved offline for later processing');
+            }
+        }
+
+        // Enhanced check for offline uploads on page load
+        function checkOfflineUploads() {
+            if ('localStorage' in window) {
+                const offlineData = localStorage.getItem('agri_offline_upload');
+                if (offlineData) {
+                    const data = JSON.parse(offlineData);
+                    const offlineDate = new Date(data.timestamp);
+                    
+                    // Show notification about offline uploads
+                    const notification = document.createElement('div');
+                    notification.className = 'fixed top-20 left-4 right-4 bg-warning text-white p-4 rounded-lg shadow-lg z-40 animate-slide-up';
+                    notification.innerHTML = `
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h4 class="font-semibold">Offline Upload Detected</h4>
+                                <p class="text-sm opacity-90">You have ${data.images.length} images saved offline from ${offlineDate.toLocaleDateString()}. Process them now?</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <button id="process-offline" class="bg-white text-warning px-4 py-2 rounded font-semibold text-sm hover-glow">Process</button>
+                                <button id="dismiss-offline" class="text-white opacity-75 hover:opacity-100 transition-opacity">✕</button>
+                            </div>
+                        </div>
+                    `;
+                    document.body.appendChild(notification);
+
+                    document.getElementById('process-offline').addEventListener('click', () => {
+                        // Process offline uploads
+                        notification.remove();
+                        localStorage.removeItem('agri_offline_upload');
+                        showSuccessNotification('Offline uploads processed successfully');
+                    });
+
+                    document.getElementById('dismiss-offline').addEventListener('click', () => {
+                        notification.remove();
+                    });
+                    
+                    // Auto-hide after 15 seconds
+                    setTimeout(() => {
+                        if (notification.parentNode) {
+                            notification.remove();
+                        }
+                    }, 15000);
+                }
+            }
+        }
+
+        // Enhanced API status checker
+        function checkAPIStatus() {
+            const statusIndicator = document.getElementById('api-status');
+            const statusText = document.getElementById('api-status-text');
+            
+            fetch(`${API_CONFIG.baseURL}/health`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                timeout: 5000
+            })
+            .then(response => {
+                if (response.ok) {
+                    statusIndicator.className = 'w-2 h-2 bg-success rounded-full animate-pulse-slow';
+                    statusText.textContent = 'API Connected';
+                } else {
+                    throw new Error('API Error');
+                }
+            })
+            .catch(error => {
+                statusIndicator.className = 'w-2 h-2 bg-warning rounded-full animate-pulse-slow';
+                statusText.textContent = 'API Offline - Using Demo Mode';
+                console.log('API health check failed:', error.message);
+            });
+        }
+
+        // Refresh recent uploads
+        function refreshRecentUploads() {
+            const recentUploads = document.getElementById('recent-uploads');
+            recentUploads.classList.add('loading-shimmer');
+            
+            setTimeout(() => {
+                recentUploads.classList.remove('loading-shimmer');
+                showSuccessNotification('Recent uploads refreshed');
+            }, 1000);
+        }
+
+        // Notification functions
+        function showSuccessNotification(message) {
+            showNotification(message, 'success');
+        }
+
+        function showErrorNotification(message) {
+            showNotification(message, 'error');
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            const colors = {
+                success: 'bg-success text-white',
+                error: 'bg-error text-white',
+                warning: 'bg-warning text-white'
+            };
+            
+            notification.className = `fixed top-4 right-4 ${colors[type]} p-4 rounded-lg shadow-lg z-50 animate-slide-up`;
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <span>${message}</span>
+                    <button onclick="this.parentElement.parentElement.remove()" class="ml-4 text-white opacity-75 hover:opacity-100">✕</button>
+                </div>
+            `;
+            document.body.appendChild(notification);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Enhanced initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            checkOfflineUploads();
+            checkAPIStatus();
+            
+            // Check API status every 30 seconds
+            setInterval(checkAPIStatus, 30000);
+            
+            // Check if user is online/offline
+            window.addEventListener('online', function() {
+                showSuccessNotification('Back online - uploads will sync automatically');
+                checkAPIStatus();
+            });
+            
+            window.addEventListener('offline', function() {
+                showNotification('You are offline - images will be saved locally', 'warning');
+                saveToOfflineStorage();
+            });
+        });
+
+        // Enhanced Service Worker registration for PWA functionality
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(function(registration) {
+                        console.log('ServiceWorker registration successful');
+                    })
+                    .catch(function(err) {
+                        console.log('ServiceWorker registration failed');
+                    });
+            });
+        }
+
+        // PWA install prompt
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            // Show install button in upload area
+            const installHint = document.createElement('div');
+            installHint.className = 'mt-4 p-3 bg-accent-50 border border-accent-200 rounded-lg text-center';
+            installHint.innerHTML = `
+                <p class="text-sm text-accent-800 mb-2">📱 Install AgriAIVision for offline access</p>
+                <button id="install-app-btn" class="bg-accent text-white px-4 py-2 rounded text-sm font-medium hover:bg-accent-600 transition-colors">
+                    Install App
+                </button>
+            `;
+            
+            uploadArea.appendChild(installHint);
+            
+            document.getElementById('install-app-btn').addEventListener('click', () => {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    deferredPrompt = null;
+                    installHint.remove();
+                });
+            });
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>
